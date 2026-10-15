@@ -1753,8 +1753,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 962fe3d78a1619042a58b67e123fdc86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFit
-  targetAspect: 1.7777778
-  letterbox: 1
+  targetAspect: 1
+  letterbox: 0
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
