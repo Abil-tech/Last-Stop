@@ -13,7 +13,7 @@ public class UIscript : MonoBehaviour
     public GameObject SettingButton;
 
     [Header("Continue Mode (for returning players)")]
-    public string gameSceneName = "lingga-fem"; // <-- isi nama scene gamemu persis seperti di Build Settings
+    public string gameSceneName = "lingga-femboy"; // <-- isi nama scene gamemu persis seperti di Build Settings
     public GameObject continueButton;           // optional: tombol "Continue" di menu (drag di Inspector)
 
     [Header("Audio Settings")]
@@ -41,14 +41,14 @@ public class UIscript : MonoBehaviour
     // MainMenu
     public void Play()
     {
-        PlayClickSound();
-        bool hasEscaped = PlayerPrefs.GetInt("HasEscaped", 0) == 1;
-        if (hasEscaped)
-        {
-            // Sudah pernah main -> langsung ke game, skip cutscene
-            SceneManager.LoadScene(gameSceneName);
-        }
-        else
+        // PlayClickSound();
+        // bool hasEscaped = PlayerPrefs.GetInt("HasEscaped", 0) == 1;
+        // if (hasEscaped)
+        // {
+        //     // Sudah pernah main -> langsung ke game, skip cutscene
+        //     SceneManager.LoadScene(gameSceneName);
+        // }
+        // else
         {
             SceneManager.LoadScene("cut-scene");
         }
