@@ -11,11 +11,11 @@ public class AnomalyManager : MonoBehaviour
     public int escapeFloorTarget = 8;
 
     [Header("Anomaly Settings")]
-    [Range(0f, 1f)] public float anomalyChance = 0.5f; 
+    [Range(0f, 1f)] public float anomalyChance = 0.5f;
 
     [Header("Corridor Assets")]
-    public GameObject normalHallwayAssets; 
-    public List<GameObject> anomalyVariants; 
+    public GameObject normalHallwayAssets;
+    public List<GameObject> anomalyVariants;
 
     private int activeAnomalyIndex = -1;
 
@@ -59,7 +59,8 @@ public class AnomalyManager : MonoBehaviour
         }
     }
 
-    public void AdvanceFloor()
+    // Mengembalikan TRUE kalau pemain berhasil lolos (lantai mencapai target).
+    public bool AdvanceFloor()
     {
         currentFloor++;
         Debug.Log($"[Progress] Correct choice! Moving to Floor {currentFloor}");
@@ -67,8 +68,14 @@ public class AnomalyManager : MonoBehaviour
         if (currentFloor >= escapeFloorTarget)
         {
             Debug.Log("[Victory] You escaped the train car loop!");
-            currentFloor = 0; 
+            currentFloor = 0;
+
+            // Dipakai menu utama untuk tahu pemain sudah pernah tamat
+            PlayerPrefs.SetInt("HasEscaped", 1);
+            PlayerPrefs.Save();
+            return true;
         }
+        return false;
     }
 
     public void ResetToBeginning()

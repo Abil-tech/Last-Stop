@@ -7,14 +7,14 @@ public class UIscript : MonoBehaviour
 {
     public GameObject Settings;
     public GameObject PauseMenu;
-    public Button play;
-    public Button Quit;
+    public GameObject play;
+    public GameObject Quit;
     public GameObject NamaGame;
-    public Button SettingButton;
+    public GameObject SettingButton;
 
     [Header("Continue Mode (for returning players)")]
-    public string gameSceneName = "lingga-fem"; 
-    public Button continueButton;               
+    public string gameSceneName = "lingga-fem"; // <-- isi nama scene gamemu persis seperti di Build Settings
+    public GameObject continueButton;           // optional: tombol "Continue" di menu (drag di Inspector)
 
     [Header("Audio Settings")]
     public AudioSource audioSource;
@@ -22,10 +22,11 @@ public class UIscript : MonoBehaviour
 
     void Start()
     {
+        // Kalau pemain sudah pernah menang/escape, ubah tampilan menu
         bool hasEscaped = PlayerPrefs.GetInt("HasEscaped", 0) == 1;
         if (hasEscaped && continueButton != null)
         {
-            continueButton.gameObject.SetActive(true);
+            continueButton.SetActive(true);
         }
     }
 
@@ -37,12 +38,14 @@ public class UIscript : MonoBehaviour
         }
     }
 
+    // MainMenu
     public void Play()
     {
         PlayClickSound();
         bool hasEscaped = PlayerPrefs.GetInt("HasEscaped", 0) == 1;
         if (hasEscaped)
         {
+            // Sudah pernah main -> langsung ke game, skip cutscene
             SceneManager.LoadScene(gameSceneName);
         }
         else
@@ -61,9 +64,9 @@ public class UIscript : MonoBehaviour
     {
         PlayClickSound();
         Settings.SetActive(true);
-        play.gameObject.SetActive(false);
-        Quit.gameObject.SetActive(false);
-        SettingButton.gameObject.SetActive(false);
+        play.SetActive(false);
+        Quit.SetActive(false);
+        SettingButton.SetActive(false);
         NamaGame.SetActive(false);
     }
 
@@ -71,12 +74,13 @@ public class UIscript : MonoBehaviour
     {
         PlayClickSound();
         Settings.SetActive(false);
-        play.gameObject.SetActive(true);
-        Quit.gameObject.SetActive(true);
-        SettingButton.gameObject.SetActive(true);
+        play.SetActive(true);
+        Quit.SetActive(true);
+        SettingButton.SetActive(true);
         NamaGame.SetActive(true);
     }
 
+    // PauseMenu
     public void Pause()
     {
         PlayClickSound();
@@ -95,6 +99,7 @@ public class UIscript : MonoBehaviour
     {
         PlayClickSound();
         SceneManager.LoadScene("Main-Menu");
+        SceneManager.LoadScene("MainMenu");
         Time.timeScale = 1f;
     }
 }

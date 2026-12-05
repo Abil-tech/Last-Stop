@@ -4,10 +4,10 @@ using UnityEngine;
 public class CameraFit : MonoBehaviour
 {
     [Header("Aspect ratio you designed the game for (Game view)")]
-    public float targetAspect = 22f / 9f;
+    public float targetAspect = 16f / 9f;
 
     [Header("Letterbox = black bars, never crops. Off = zooms out to show more level.")]
-    public bool letterbox = false;
+    public bool letterbox = true;
 
     private Camera cam;
     private float baseOrthoSize;
