@@ -3621,9 +3621,9 @@ MonoBehaviour:
   fadeImage: {fileID: 364489346}
   fadeSpeed: 1
   feedbackText: {fileID: 0}
-  audioSource: {fileID: 0}
-  correctSound: {fileID: 0}
-  wrongSound: {fileID: 0}
+  audioSource: {fileID: 1176804314}
+  correctSound: {fileID: 8300000, guid: 190a5f6af86772e48886426667d6bdc5, type: 3}
+  wrongSound: {fileID: 8300000, guid: e46d44b962d7b4640a379614d8210b48, type: 3}
   resultDisplayTime: 1.5
   endingSceneName: MainMenu
   endingFadeSpeed: 0.5
@@ -3657,7 +3657,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: e46d44b962d7b4640a379614d8210b48, type: 3}
+  m_Resource: {fileID: 8300000, guid: 47b029e7c1975c742a72e7e5fb625379, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -4228,7 +4228,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4990649108332565760, guid: f70ef00ac93d14a4daa5362b7969aa8f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
