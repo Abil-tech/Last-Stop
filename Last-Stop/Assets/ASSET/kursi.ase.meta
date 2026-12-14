@@ -131,10 +131,10 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 46
-      width: 29
-      height: 27
+      x: 113
+      y: 2
+      width: 62
+      height: 36
     spriteID: 9486e9e5ae5237b4b8dd3d84c239ac1f
     spriteBone: []
     spriteOutline: []
@@ -173,8 +173,8 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 209
-      y: 46
+      x: 279
+      y: 80
       width: 26
       height: 28
     spriteID: 386159c14b0f1d540ad69522977843ab
